@@ -960,7 +960,7 @@
     body.mobile-view .mobile-lite-toggle[aria-checked="true"] .mobile-lite-dot { background:#34d399; box-shadow:0 0 7px rgba(52,211,153,.5); }
     body.mobile-view .mobile-atom-button { display:none; flex:0 0 auto; min-height:32px; padding:0 9px; border:1px solid rgba(56,189,248,.35); border-radius:9px; background:rgba(14,165,233,.12); color:#bae6fd; font:600 11px inherit; cursor:pointer; }
     body.mobile-view .mobile-atom-button { display:inline-flex; align-items:center; justify-content:center; }
-    body.mobile-view.mobile-info-hidden #mol-info-card { display:none !important; }
+    body.mobile-view.mobile-info-hidden #mobile-molecule-name { display:none !important; }
     body.mobile-view.mobile-info-hidden #mobile-info-toggle { border-color:rgba(52,211,153,.5); color:#6ee7b7; background:rgba(16,185,129,.12); }
     body.mobile-view #mobile-atom-picker { position:fixed; z-index:115; top:calc(env(safe-area-inset-top, 0px) + 56px); right:10px; width:min(250px, calc(100vw - 20px)); max-height:45dvh; overflow:auto; padding:10px; border:1px solid rgba(56,189,248,.3); border-radius:13px; background:rgba(8,15,29,.97); box-shadow:0 16px 40px rgba(0,0,0,.45); }
     body.mobile-view #mobile-atom-picker[hidden] { display:none !important; }
@@ -1157,7 +1157,7 @@
     </div>
   </div>
 
-  <div id="mobile-viewer-bar" aria-live="polite"><span class="mobile-brand">Atomni</span><span id="mobile-molecule-name">3D-модель молекулы</span><button class="mobile-atom-button" id="mobile-atom-button" type="button" aria-expanded="false">Атомы</button><button class="mobile-atom-button" id="mobile-info-toggle" type="button" aria-pressed="false">Скрыть данные</button><button class="mobile-lite-toggle" id="mobile-lite-toggle" type="button" role="switch" aria-checked="false" aria-label="Включить лёгкий режим" title="Снизить нагрузку на устройство"><span class="mobile-lite-dot"></span><span>Лёгкий</span></button></div>
+  <div id="mobile-viewer-bar" aria-live="polite"><span class="mobile-brand">Atomni</span><span id="mobile-molecule-name">3D-модель молекулы</span><button class="mobile-atom-button" id="mobile-atom-button" type="button" aria-expanded="false">Атомы</button><button class="mobile-atom-button" id="mobile-info-toggle" type="button" aria-pressed="false">Скрыть инфо</button><button class="mobile-lite-toggle" id="mobile-lite-toggle" type="button" role="switch" aria-checked="false" aria-label="Включить лёгкий режим" title="Снизить нагрузку на устройство"><span class="mobile-lite-dot"></span><span>Лёгкий</span></button></div>
   <div id="mobile-atom-picker" aria-label="Выбор атома для просмотра информации" hidden></div>
   <div id="help-panel" class="help-panel" aria-hidden="true">
     <div class="glass help-card">
@@ -3355,7 +3355,7 @@
     const mobileInfoToggle = document.getElementById('mobile-info-toggle');
     mobileInfoToggle?.addEventListener('click', () => {
       const hidden = document.body.classList.toggle('mobile-info-hidden');
-      mobileInfoToggle.textContent = hidden ? 'Показать данные' : 'Скрыть данные';
+      mobileInfoToggle.textContent = hidden ? 'Показать инфо' : 'Скрыть инфо';
       mobileInfoToggle.setAttribute('aria-pressed', String(hidden));
     });
     const mobileAtomButton = document.getElementById('mobile-atom-button');
