@@ -958,10 +958,19 @@
     body.mobile-view .mobile-lite-toggle[aria-checked="true"] { border-color:rgba(52,211,153,.55); background:rgba(16,185,129,.13); color:#6ee7b7; }
     body.mobile-view .mobile-lite-dot { width:7px; height:7px; border-radius:50%; background:#64748b; }
     body.mobile-view .mobile-lite-toggle[aria-checked="true"] .mobile-lite-dot { background:#34d399; box-shadow:0 0 7px rgba(52,211,153,.5); }
+    body.mobile-view .mobile-atom-button { display:none; flex:0 0 auto; min-height:32px; padding:0 9px; border:1px solid rgba(56,189,248,.35); border-radius:9px; background:rgba(14,165,233,.12); color:#bae6fd; font:600 11px inherit; cursor:pointer; }
+    body.mobile-view .mobile-atom-button { display:inline-flex; align-items:center; justify-content:center; }
+    body.mobile-view.mobile-info-hidden #mol-info-card { display:none !important; }
+    body.mobile-view.mobile-info-hidden #mobile-info-toggle { border-color:rgba(52,211,153,.5); color:#6ee7b7; background:rgba(16,185,129,.12); }
+    body.mobile-view #mobile-atom-picker { position:fixed; z-index:115; top:calc(env(safe-area-inset-top, 0px) + 56px); right:10px; width:min(250px, calc(100vw - 20px)); max-height:45dvh; overflow:auto; padding:10px; border:1px solid rgba(56,189,248,.3); border-radius:13px; background:rgba(8,15,29,.97); box-shadow:0 16px 40px rgba(0,0,0,.45); }
+    body.mobile-view #mobile-atom-picker[hidden] { display:none !important; }
+    body.mobile-view .mobile-atom-option { display:flex; width:100%; align-items:center; gap:9px; padding:9px 10px; border:0; border-radius:8px; background:transparent; color:#e2e8f0; text-align:left; font:500 13px inherit; cursor:pointer; }
+    body.mobile-view .mobile-atom-option:active, body.mobile-view .mobile-atom-option:hover { background:rgba(56,189,248,.14); }
+    body.mobile-view .mobile-atom-option strong { min-width:25px; color:#7dd3fc; }
     body.mobile-view.lightweight-mode #mobile-viewer-bar { backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(7,13,25,.96); }
     body.mobile-view.shared-hide-name #mobile-molecule-name, body.mobile-view.quiz-hide-mode #mobile-molecule-name { display:none !important; }
     body.mobile-view #home-screen, body.mobile-view #viewer-hud, body.mobile-view #folders-wrapper,
-    body.mobile-view #qr-modal, body.mobile-view #atom-modal-backdrop, body.mobile-view #cheatsheet-modal-backdrop,
+    body.mobile-view #qr-modal, body.mobile-view #cheatsheet-modal-backdrop,
     body.mobile-view #measure-overlay, body.mobile-view #labels-layer, body.mobile-view #status-toast,
     body.mobile-view #dev-fps-badge { display:none !important; }
     body.mobile-view #canvas-container { inset:0; touch-action:none; }
@@ -976,10 +985,16 @@
       body { width:100%; height:100%; height:100dvh; }
       .top-hud { top: max(6px, env(safe-area-inset-top)); left:7px; right:7px; max-height:calc(100dvh - 14px); overflow:visible; }
       .top-row { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:0; }
-      .hud-group { width:100%; display:flex; flex-wrap:nowrap; overflow-x:auto; gap:5px; padding:6px; }
-      .hud-group .btn { flex:0 0 auto; padding:7px 9px; font-size:11px; }
+      .hud-group { width:100%; display:flex; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:5px; padding:6px; box-sizing:border-box; scrollbar-width:thin; }
+      .hud-group > * { flex:0 0 auto; min-width:max-content; }
+      .hud-group .btn { flex:0 0 auto; padding:7px 9px; font-size:11px; white-space:nowrap; }
       .app-brand-chip { flex:0 0 auto; }
-      .search-form { width:100%; min-width:0; max-width:none; padding:6px; gap:6px; }
+      .search-form { width:100%; min-width:0; max-width:none; padding:6px; gap:6px; box-sizing:border-box; }
+      .search-form > * { min-width:0; }
+      .search-form .btn { min-width:max-content; }
+      .modal-header { flex-wrap:wrap; }
+      .element-badge { min-width:0; flex:1 1 220px; }
+      .atom-modal { box-sizing:border-box; }
       .search-form input { min-width:0; width:100%; font-size:16px; }
       .search-form .btn { flex:0 0 auto; padding:8px 11px; }
       .search-suggestions { max-height:42dvh; }
@@ -991,6 +1006,34 @@
       .toast { left:8px; right:8px; bottom:max(8px, env(safe-area-inset-bottom)); width:auto; }
     }
 
+
+    /* Mobile layout: separate information and view controls into two non-overlapping rows. */
+    @media (max-width: 760px) {
+      body:not(.mobile-view) .mol-info {
+        left: 8px !important; right: 8px !important; bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+        width: auto !important; max-width: none !important; max-height: 25dvh !important;
+        overflow-y: auto !important; padding: 10px 12px !important; z-index: 20 !important;
+      }
+      body:not(.mobile-view) .mol-info .mol-name { font-size: 14px; }
+      body:not(.mobile-view) .mol-info .mol-formula { font-size: 13px; margin-bottom: 3px; }
+      body:not(.mobile-view) .mol-info .mol-comp { margin-top: 4px; padding: 5px 7px; }
+      body:not(.mobile-view) .mol-info .legend { max-height: 42px; margin-top: 5px; }
+      body:not(.mobile-view) .bottom-controls {
+        left: 8px !important; right: 8px !important; bottom: max(8px, env(safe-area-inset-bottom)) !important;
+        width: auto !important; max-width: none !important; padding: 7px !important; gap: 5px !important;
+        z-index: 21 !important; box-sizing: border-box !important;
+      }
+      body:not(.mobile-view) .bottom-controls .ctrl-row { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 5px; }
+      body:not(.mobile-view) .bottom-controls .btn { flex: 0 0 auto; white-space: nowrap; font-size: 10px; padding: 7px 8px; }
+    }
+    @media (max-width: 420px) {
+      body.mobile-view #mobile-viewer-bar { min-height: 82px; height:auto; flex-wrap:wrap; align-content:center; gap:6px; padding:7px 9px; }
+      body.mobile-view #mobile-molecule-name { flex:1 1 calc(100% - 92px); order:2; min-width:0; }
+      body.mobile-view .mobile-brand { order:1; }
+      body.mobile-view .mobile-atom-button { order:3; }
+      body.mobile-view .mobile-lite-toggle { order:4; }
+      body.mobile-view #canvas-container { top:82px; }
+    }
   </style>
 </head>
 <body>
@@ -1114,7 +1157,8 @@
     </div>
   </div>
 
-  <div id="mobile-viewer-bar" aria-live="polite"><span class="mobile-brand">Atomni</span><span id="mobile-molecule-name">3D-модель молекулы</span><button class="mobile-lite-toggle" id="mobile-lite-toggle" type="button" role="switch" aria-checked="false" aria-label="Включить лёгкий режим" title="Снизить нагрузку на устройство"><span class="mobile-lite-dot"></span><span>Лёгкий</span></button></div>
+  <div id="mobile-viewer-bar" aria-live="polite"><span class="mobile-brand">Atomni</span><span id="mobile-molecule-name">3D-модель молекулы</span><button class="mobile-atom-button" id="mobile-atom-button" type="button" aria-expanded="false">Атомы</button><button class="mobile-atom-button" id="mobile-info-toggle" type="button" aria-pressed="false">Скрыть данные</button><button class="mobile-lite-toggle" id="mobile-lite-toggle" type="button" role="switch" aria-checked="false" aria-label="Включить лёгкий режим" title="Снизить нагрузку на устройство"><span class="mobile-lite-dot"></span><span>Лёгкий</span></button></div>
+  <div id="mobile-atom-picker" aria-label="Выбор атома для просмотра информации" hidden></div>
   <div id="help-panel" class="help-panel" aria-hidden="true">
     <div class="glass help-card">
       <div class="help-head"><strong>Краткая инструкция</strong><button class="btn btn-sec" id="btn-help-close" type="button">Закрыть</button></div>
@@ -1525,6 +1569,7 @@
   <!-- THREE.JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <script>
@@ -2498,7 +2543,7 @@
         toggle.setAttribute('aria-label', enabled ? 'Выключить лёгкий режим' : 'Включить лёгкий режим');
         toggle.title = enabled ? 'Выключить лёгкий режим' : 'Снизить нагрузку на устройство';
       });
-      renderer.setPixelRatio(enabled ? Math.min(window.devicePixelRatio || 1, 0.65) : fullQuality.pixelRatio);
+      renderer.setPixelRatio(enabled ? Math.min(window.devicePixelRatio || 1, 0.8) : fullQuality.pixelRatio);
       starField.visible = !enabled && !boardMode;
       controls.enableDamping = enabled ? false : fullQuality.damping;
       if (enabled) { rotateBeforeLite = autoRotate; autoRotate = false; }
@@ -2966,65 +3011,160 @@
       }
     };
 
-    document.getElementById('btn-export-stl').onclick = () => {
-      primaryGroup.updateMatrixWorld(true);
-      let totalTriangles = 0;
-      const meshes = [];
-
-      primaryGroup.traverse(obj => {
-        if (obj.isMesh && obj.geometry) {
-          const geom = obj.geometry.index ? obj.geometry.toNonIndexed() : obj.geometry.clone();
-          geom.applyMatrix4(obj.matrixWorld);
-          const pos = geom.attributes.position;
-          totalTriangles += pos.count / 3;
-          meshes.push(pos);
+    // Экспорт комплекта для 3D-печати: атомы из двух полусфер со штифтом/гнездом и стержни связей.
+    document.getElementById('btn-export-stl').textContent = 'Комплект для 3D-печати ZIP';
+    document.getElementById('btn-export-stl').onclick = async () => {
+      if (typeof JSZip === 'undefined') {
+        showToast('Не загрузился ZIP-модуль. Проверьте подключение к интернету.', true);
+        return;
+      }
+      const zip = new JSZip();
+      const parts = zip.folder('Atomni_3D_print');
+      const scale = 10; // 1 единица модели = 10 мм
+      const pinR = 0.12 * scale;
+      const pinDepth = 0.48 * scale;
+      const triangles = [];
+      const addTri = (a,b,c) => triangles.push([a,b,c]);
+      const vec = (x,y,z) => [x,y,z];
+      const addHemisphere = (radius, upper, holeRadius, holeDepth) => {
+        const out = [], seg = 48, rings = 20;
+        // Внешняя поверхность полусферы (обе детали печатаются плоским основанием вниз).
+        for (let r=0; r<rings; r++) {
+          const t0=(Math.PI/2)*r/rings, t1=(Math.PI/2)*(r+1)/rings;
+          for(let j=0;j<seg;j++){
+            const p0=2*Math.PI*j/seg,p1=2*Math.PI*(j+1)/seg;
+            const point=(t,p)=>vec(radius*Math.sin(t)*Math.cos(p),radius*Math.sin(t)*Math.sin(p),radius*Math.cos(t));
+            const a=point(t0,p0),b=point(t1,p0),c=point(t1,p1),d=point(t0,p1);
+            addTriTo(out,a,b,c); addTriTo(out,a,c,d);
+          }
+        }
+        // Кольцевая плоскость вместо сплошного диска — в центре настоящее сквозное в основание гнездо.
+        const ringSteps=12;
+        for(let r=0;r<ringSteps;r++){
+          const r0=holeRadius+(radius-holeRadius)*r/ringSteps;
+          const r1=holeRadius+(radius-holeRadius)*(r+1)/ringSteps;
+          for(let j=0;j<seg;j++){
+            const a=2*Math.PI*j/seg,b=2*Math.PI*(j+1)/seg;
+            const p0=[r0*Math.cos(a),r0*Math.sin(a),0],p1=[r1*Math.cos(a),r1*Math.sin(a),0];
+            const p2=[r1*Math.cos(b),r1*Math.sin(b),0],p3=[r0*Math.cos(b),r0*Math.sin(b),0];
+            addTriTo(out,p0,p1,p2); addTriTo(out,p0,p2,p3);
+          }
+        }
+        // Внутренняя стенка цилиндрического гнезда и закрытое дно гнезда.
+        const depth=Math.min(holeDepth,radius*0.72), center=[0,0,depth];
+        for(let j=0;j<seg;j++){
+          const a=2*Math.PI*j/seg,b=2*Math.PI*(j+1)/seg;
+          const p0=[holeRadius*Math.cos(a),holeRadius*Math.sin(a),0];
+          const p1=[holeRadius*Math.cos(b),holeRadius*Math.sin(b),0];
+          const q0=[p0[0],p0[1],depth],q1=[p1[0],p1[1],depth];
+          addTriTo(out,p0,q0,q1); addTriTo(out,p0,q1,p1);
+          addTriTo(out,center,q1,q0);
+        }
+        return out;
+      };
+      function addTriTo(arr,a,b,c){ arr.push([a,b,c]); }
+      const addCylinder = (radius,length) => {
+        const out=[], n=24;
+        for(let i=0;i<n;i++){
+          const a=2*Math.PI*i/n,b=2*Math.PI*(i+1)/n;
+          const p0=vec(radius*Math.cos(a),radius*Math.sin(a),0),p1=vec(radius*Math.cos(b),radius*Math.sin(b),0);
+          const q0=vec(p0[0],p0[1],length),q1=vec(p1[0],p1[1],length);
+          addTriTo(out,p0,p1,q1); addTriTo(out,p0,q1,q0);
+          addTriTo(out,vec(0,0,0),p1,p0); addTriTo(out,vec(0,0,length),q0,q1);
+        }
+        return out;
+      };
+      const toSTL = (tris, name) => {
+        const buffer=new ArrayBuffer(84+tris.length*50), dv=new DataView(buffer);
+        const head=new TextEncoder().encode(name.slice(0,80)); new Uint8Array(buffer,0,head.length).set(head);
+        dv.setUint32(80,tris.length,true); let off=84;
+        for(const tri of tris){
+          const [a,b,c]=tri;
+          const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+          let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,ln=Math.hypot(nx,ny,nz)||1; nx/=ln;ny/=ln;nz/=ln;
+          for(const v of [nx,ny,nz,...a,...b,...c]){dv.setFloat32(off,v,true);off+=4;}
+          dv.setUint16(off,0,true);off+=2;
+        }
+        return new Blob([buffer],{type:'model/stl'});
+      };
+      const atoms=currentMolecule.atoms||[], bonds=currentMolecule.bonds||[];
+      if(!atoms.length){showToast('В модели нет атомов для экспорта.',true);return;}
+      let cx=0,cy=0,cz=0; atoms.forEach(a=>{cx+=a.x;cy+=a.y;cz+=a.z;}); cx/=atoms.length;cy/=atoms.length;cz/=atoms.length;
+      const positions=atoms.map(a=>new THREE.Vector3((a.x-cx)*scale,(a.y-cy)*scale,(a.z-cz)*scale));
+      const atomRadii=atoms.map(a=>{
+        const el=ELEMENTS_BY_SYM[String(a.el).toLowerCase()]||ELEMENTS_BY_Z[6];
+        let r=el.radius*sceneSettings.atomRadiusScale;
+        if(renderStyle==='space-filling') r*=2.15;
+        if(renderStyle==='stick') r=0.16*sceneSettings.bondThicknessScale;
+        return Math.max(4.2,r*scale);
+      });
+      atoms.forEach((atom,i)=>{
+        const el=ELEMENTS_BY_SYM[String(atom.el).toLowerCase()]||ELEMENTS_BY_Z[6];
+        const radius=atomRadii[i];
+        const safe=`${String(i+1).padStart(2,'0')}_${el.sym}_${el.ru.replace(/[^\p{L}\p{N}_-]/gu,'_')}`;
+        const bedX=i*(Math.max(...atomRadii)*2+12);
+        const holeR=Math.min(1.25,Math.max(0.9,radius*0.24));
+        const holeDepth=Math.min(2.8,radius*0.62);
+        const upperParts=addHemisphere(radius,true,holeR,holeDepth).map(tri=>tri.map(v=>[v[0]+bedX,v[1],v[2]]));
+        const lowerParts=addHemisphere(radius,true,holeR,holeDepth).map(tri=>tri.map(v=>[v[0]+bedX+2*radius+5,v[1],v[2]]));
+        parts.file(`atoms/${safe}_A_upper.stl`,toSTL(upperParts,`${safe} upper with socket`));
+        parts.file(`atoms/${safe}_B_lower.stl`,toSTL(lowerParts,`${safe} lower with socket`));
+        // Один штифт соединяет обе полусферы; его длина немного меньше суммарной глубины гнёзд.
+        const fittedPinR=Math.max(0.65,holeR-0.18), fittedPinLen=Math.max(1.2,holeDepth*2-0.35);
+        const pinParts=addCylinder(fittedPinR,fittedPinLen).map(tri=>tri.map(v=>[v[2]+bedX+radius*2+2, v[1]+Math.max(...atomRadii)*2+18, v[0]+fittedPinR]));
+        parts.file(`connectors/${safe}_alignment_pin.stl`,toSTL(pinParts,`${safe} alignment pin`));
+      });
+      // Связи — отдельные стержни, обрезанные по радиусам атомов; кратные связи получают параллельные стержни.
+      bonds.forEach((bond,bi)=>{
+        const [ia,ib,order=1]=bond; if(!positions[ia]||!positions[ib]) return;
+        const start=positions[ia],end=positions[ib],dir=new THREE.Vector3().subVectors(end,start);
+        const full=dir.length(); if(full<atomRadii[ia]+atomRadii[ib]+1) return;
+        dir.normalize();
+        const len=full-atomRadii[ia]*0.82-atomRadii[ib]*0.82;
+        const count=Math.max(1,Math.min(3,Number(order)||1));
+        for(let k=0;k<count;k++){
+          const offset=(k-(count-1)/2)*2.1;
+          const shift=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0));
+          if(shift.length()<0.01) shift.set(1,0,0); shift.normalize().multiplyScalar(offset);
+          const bedY=Math.max(...atomRadii)*2+16;
+          const bedX=(bi*3+ k)*5;
+          // Стержни лежат горизонтально на столе принтера, каждый в своей позиции.
+          const tris=addCylinder(0.85,len).map(tri=>tri.map(v=>[v[2]+bedX, v[1]+bedY, v[0]+0.85]));
+          parts.file(`bonds/bond_${String(bi+1).padStart(2,'0')}_${k+1}.stl`,toSTL(tris,`bond ${bi+1}`));
         }
       });
-
-      const buffer = new ArrayBuffer(84 + totalTriangles * 50);
-      const view = new DataView(buffer);
-      const header = 'Atomni Molecule Export';
-      for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i));
-      view.setUint32(80, totalTriangles, true);
-
-      let offset = 84;
-      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
-      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
-
-      for (const pos of meshes) {
-        for (let i = 0; i < pos.count; i += 3) {
-          vA.fromBufferAttribute(pos, i);
-          vB.fromBufferAttribute(pos, i + 1);
-          vC.fromBufferAttribute(pos, i + 2);
-
-          cb.subVectors(vC, vB);
-          ab.subVectors(vA, vB);
-          cb.cross(ab).normalize();
-
-          view.setFloat32(offset, cb.x, true);
-          view.setFloat32(offset + 4, cb.y, true);
-          view.setFloat32(offset + 8, cb.z, true);
-          offset += 12;
-
-          for (const v of [vA, vB, vC]) {
-            view.setFloat32(offset, v.x, true);
-            view.setFloat32(offset + 4, v.y, true);
-            view.setFloat32(offset + 8, v.z, true);
-            offset += 12;
-          }
-          view.setUint16(offset, 0, true);
-          offset += 2;
-        }
-      }
-
-      const blob = new Blob([buffer], { type: 'application/octet-stream' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const safeName = (currentMolecule.formula || 'molecule').replace(/[^a-zA-Z0-9а-яА-Я_-]/g, '_');
-      link.download = `Atomni_${safeName}.stl`;
-      link.href = url;
-      link.click();
-      URL.revokeObjectURL(url);
+      const instructions=[
+        `Atomni — комплект для 3D-печати: ${currentMolecule.name||'Молекула'} (${currentMolecule.formula||''})`,
+        '', 'СОДЕРЖИМОЕ ZIP',
+        `- atoms/: ${atoms.length*2} полусфер атомов с интегрированными цилиндрическими гнёздами.`,
+        `- connectors/: ${atoms.length} штифтов; каждый входит в гнёзда обеих половин атома.`,
+        `- bonds/: отдельные стержни химических связей (${bonds.length} связей, кратные связи разделены на параллельные стержни).`,
+        '', 'СБОРКА',
+        '1. Напечатайте обе половины каждого атома и стержни связей.',
+        '2. Удалите поддержки, если они потребовались, и проверьте посадку штифта в отверстие.',
+        '3. В каждой полусфере уже напечатано центральное цилиндрическое гнездо. Вставьте штифт в гнездо первой половины, совместите вторую половину и соедините детали. При необходимости используйте каплю клея.',
+        '4. Соедините атомы стержнями связей согласно 3D-модели Atomni.',
+        '', 'РЕКОМЕНДАЦИИ',
+        '- Масштаб STL: миллиметры; единица координат модели переведена в 10 мм. Детали разложены раздельно на столе для печати.',
+        '- Файлы атомов напечатайте парами; положение атомов в собранной модели указано в модель.json. Стержни лежат горизонтально и разнесены для пакетной печати.',
+        '- Начните с слоя 0,16–0,20 мм и заполнения 15–20%.',
+        '- Гнёзда моделируются непосредственно в STL. Перед печатью рекомендуется проверить посадку на тестовой паре деталей: усадка и точность принтера влияют на зазор.',
+        '- STL экспортируется без цвета; атомы различайте по файлам и маркировке.',
+        '- Стержни связей являются схематичными и предназначены для учебной модели, а не для передачи реальных межатомных размеров.'
+      ].join('\n');
+      parts.file('ИНСТРУКЦИЯ_СБОРКА.txt',instructions);
+      parts.file('модель.json',JSON.stringify({name:currentMolecule.name,formula:currentMolecule.formula,scale_mm_per_unit:scale,atoms:atoms.map((a,i)=>({index:i+1,element:a.el,position_mm:positions[i].toArray(),radius_mm:atomRadii[i]})),bonds:bonds},null,2));
+      showToast('Подготовка ZIP-комплекта для печати…');
+      try{
+        const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+        const url=URL.createObjectURL(blob),link=document.createElement('a');
+        const safe=(currentMolecule.formula||'molecule').replace(/[^a-zA-Z0-9_-]/g,'_');
+        link.href=url;link.download=`Atomni_3D_print_${safe}.zip`;link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),2000);
+        showToast('ZIP-архив скачан. Комплект STL готов.', false);
+        const doneSpinner=document.querySelector('#status-toast .spinner'); if(doneSpinner) doneSpinner.style.display='none';
+        setTimeout(hideToast, 2400);
+      }catch(err){console.error(err);showToast('Не удалось собрать ZIP-архив.',true);setTimeout(hideToast,3200);}
     };
 
     // =========================================================================
@@ -3210,6 +3350,55 @@
       }
     };
     document.getElementById('btn-bohr-pause').onclick = () => { bohrPaused = !bohrPaused; };
+
+    // Выбор атома в QR-просмотрщике: открывает ту же подробную карточку элемента.
+    const mobileInfoToggle = document.getElementById('mobile-info-toggle');
+    mobileInfoToggle?.addEventListener('click', () => {
+      const hidden = document.body.classList.toggle('mobile-info-hidden');
+      mobileInfoToggle.textContent = hidden ? 'Показать данные' : 'Скрыть данные';
+      mobileInfoToggle.setAttribute('aria-pressed', String(hidden));
+    });
+    const mobileAtomButton = document.getElementById('mobile-atom-button');
+    const mobileAtomPicker = document.getElementById('mobile-atom-picker');
+    function renderMobileAtomPicker() {
+      if (!mobileAtomPicker || !currentMolecule) return;
+      const symbols = [...new Set((currentMolecule.atoms || []).map(atom => String(atom.el || '').toLowerCase()))];
+      mobileAtomPicker.innerHTML = '<div style="padding:3px 8px 8px;color:#93a4b8;font-size:11px;font-weight:700;letter-spacing:.04em;">АТОМЫ ЭТОЙ МОЛЕКУЛЫ</div>';
+      symbols.forEach(symbol => {
+        const info = ELEMENTS_BY_SYM[symbol];
+        if (!info) return;
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'mobile-atom-option';
+        const sym = document.createElement('strong');
+        sym.textContent = info.sym;
+        const name = document.createElement('span');
+        name.textContent = info.ru;
+        option.append(sym, name);
+        option.addEventListener('click', () => {
+          mobileAtomPicker.hidden = true;
+          mobileAtomButton.setAttribute('aria-expanded', 'false');
+          openAtomModal(info);
+        });
+        mobileAtomPicker.appendChild(option);
+      });
+      if (mobileAtomPicker.children.length === 1) {
+        mobileAtomPicker.insertAdjacentHTML('beforeend', '<div style="padding:8px;color:#94a3b8;font-size:12px;">Нет данных об элементах этой модели.</div>');
+      }
+    }
+    mobileAtomButton?.addEventListener('click', () => {
+      const opening = mobileAtomPicker.hidden;
+      if (opening) renderMobileAtomPicker();
+      mobileAtomPicker.hidden = !opening;
+      mobileAtomButton.setAttribute('aria-expanded', String(opening));
+    });
+    document.addEventListener('click', event => {
+      if (!mobileAtomPicker || mobileAtomPicker.hidden) return;
+      if (!mobileAtomPicker.contains(event.target) && event.target !== mobileAtomButton) {
+        mobileAtomPicker.hidden = true;
+        mobileAtomButton?.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     // Справочник учителя
     document.getElementById('btn-open-cheatsheet').onclick = () => {
@@ -3447,10 +3636,26 @@
       const t = document.getElementById('status-toast');
       document.getElementById('status-text').textContent = text;
       t.style.borderColor = isErr ? '#f87171' : '#38bdf8';
-      t.querySelector('.spinner').style.display = isErr ? 'none' : 'block';
+      t.querySelector('.spinner').style.display = (!isErr && /загрузка|подготовка|поиск/i.test(text)) ? 'block' : 'none';
       t.style.display = 'flex';
     }
     const hideToast = () => { document.getElementById('status-toast').style.display = 'none'; };
+    // На обычной мобильной странице можно свернуть карточку сведений о молекуле.
+    (() => {
+      const card=document.getElementById('mol-info-card');
+      if(!card) return;
+      const toggle=document.createElement('button');
+      toggle.type='button'; toggle.id='mobile-info-card-toggle'; toggle.textContent='Скрыть информацию';
+      toggle.style.cssText='display:none;position:fixed;right:9px;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:24;padding:8px 10px;border:1px solid rgba(56,189,248,.4);border-radius:9px;background:#0b1729;color:#bae6fd;font:600 11px inherit;';
+      document.body.appendChild(toggle);
+      const mq=window.matchMedia('(max-width:760px)');
+      const sync=()=>{toggle.style.display=mq.matches?'block':'none';};
+      sync(); mq.addEventListener?.('change',sync);
+      toggle.addEventListener('click',()=>{
+        const hidden=card.dataset.mobileHidden!=='1'; card.dataset.mobileHidden=hidden?'1':'0';
+        card.style.display=hidden?'none':'block'; toggle.textContent=hidden?'Показать информацию':'Скрыть информацию';
+      });
+    })();
 
     async function handleSearch(queryText, customTitle = null) {
       if (!queryText.trim()) return;
